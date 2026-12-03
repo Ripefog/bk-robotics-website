@@ -45,3 +45,25 @@ html[lang="vi"] .mega-heading {line-height:1.10;}
     letter-spacing:-.01em;
   }
 }
+.phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.phases>div{min-width:0;padding:26px 22px;display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--line)}
+.phases>div:last-child{border-right:0;background:linear-gradient(160deg,#3a0f22,#1a1220)}
+.phases span{color:var(--red2);font:500 11px var(--mono)}
+.phases strong{font:800 28px/.95 var(--head)}
+.phases p{margin:0;font-size:13px;line-height:1.65;color:var(--muted)}
+.support{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;margin-top:64px;align-items:start}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ways>div{min-width:0;padding:20px 22px;background:#17283e;border:1px solid #47657b73}
+.ways strong{display:block;font:800 25px/1 var(--head);margin-bottom:8px}
+.ways p{margin:0;font-size:13px;line-height:1.65;color:#a7bcd0}
+.account{min-width:0;background:#142338;border-top:4px solid var(--red);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.account dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 20px;margin:0;font-size:15px}
+.account dt{color:var(--muted);font:500 11px var(--mono);align-self:center}
+.account dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.account dd.num{font:600 22px var(--mono);color:var(--blue2);letter-spacing:.02em}
+.account p{margin:0;font-size:13px;line-height:1.75;color:#b7ccde}
+.contact-list{display:grid;width:min(100%,600px);margin-top:36px}
+.contact-list .contact-link{margin-top:0;width:100%}
+.contact-list .contact-link span{overflow-wrap:anywhere}
+@media(max-width:960px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.phases>div{border-bottom:1px solid var(--line)}.phases>div:nth-child(2n){border-right:0}.support{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.phases,.ways{grid-template-columns:minmax(0,1fr)}.phases>div{border-right:0}.account dl{grid-template-columns:minmax(0,1fr);gap:2px}.account dd{margin-bottom:10px}}
