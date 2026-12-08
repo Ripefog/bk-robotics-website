@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Hướng dẫn lắp robot XGO-Duck | BK Robotics</title>
+<meta name="description" content="Hướng dẫn tiếng Việt lắp robot vịt hai chân XGO-Duck: mua kit, in 3D, cài phần mềm, đánh số servo, 31 bước lắp có mô hình 3D, căn chỉnh và tập đi.">
+<link rel="canonical" href="https://bkrobotics.com/xgo-duck">
+<link rel="icon" href="/assets/logo-mark.webp">
+<meta name="theme-color" content="#ffc51f">
+<meta property="og:type" content="article"><meta property="og:url" content="https://bkrobotics.com/xgo-duck"><meta property="og:site_name" content="BK Robotics"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Hướng dẫn lắp robot XGO-Duck"><meta property="og:description" content="Hướng dẫn tiếng Việt lắp robot vịt hai chân XGO-Duck: mua kit, in 3D, cài phần mềm, đánh số servo, 31 bước lắp có mô hình 3D, căn chỉnh và tập đi.">
+<meta property="og:image" content="https://bkrobotics.com/xgo-duck/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dela+Gothic+One&display=swap">
+<style>
+/* VOICE sở thích, tự tay làm
+   IDEA hộp và sổ hướng dẫn của một bộ mô hình lắp ráp
+   PICTURE con vịt 3D thật, kéo thanh trượt để tách rời; mỗi bước lắp hiện đúng chi tiết mới
+   COLOUR vàng mỏ vịt, trắng nhựa, đen servo, xanh đánh dấu chi tiết mới
+   TYPE Dela Gothic One + Be Vietnam Pro
+   LAYOUT nắp hộp vàng: tên phía trên, vịt to ở dưới, thông số chạy dọc; điện thoại xếp dọc */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191a1d);--ink:light-dark(#1b1a17,#f4f1ea);--soft:light-dark(#57534a,#bdb8ac);--line:light-dark(#d9d4c6,#3c3d42);--pan:light-dark(#fff3cc,#2a2822);--box:#ffc51f;--new:light-dark(#0b57d0,#8ab8ff);--warn:light-dark(#b3201b,#ff9a90);--warnbg:light-dark(#ffe9e5,#3a2020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Dela Gothic One","Be Vietnam Pro",sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,8vw,92px)}
+h2{font-size:clamp(27px,4vw,42px);margin-bottom:14px}
+h3{font-size:20px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--new);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--new);outline-offset:3px}
+.in{max-width:1200px;margin:auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.pan{background:var(--pan)}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:2px solid var(--ink);padding:0 max(5vw,16px)}
+nav .in{display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:11px 16px 11px 0;min-height:46px}
+nav a:hover{text-decoration:underline}
+.lid{background:var(--box);color:#1b1a17;padding:clamp(20px,3vw,36px) max(5vw,16px) 0;--new:#0b3f9c}
+.lid .in{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:0 32px}
+.home{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-bottom:8px;color:#1b1a17;font-weight:700;text-decoration:none}.home:hover{text-decoration:underline}.home img{height:34px;width:auto;background:#fff;border-radius:6px;padding:3px}
+.lid h1{grid-column:1/-1}
+.lid .say{grid-column:1/-1;font-size:18px;font-weight:500;max-width:62ch;margin:10px 0 0}
+.stage{position:relative;height:min(62vh,600px);min-height:360px}
+.v{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab}
+.v canvas{display:block;width:100%;height:100%}
+.v:active{cursor:grabbing}
+.tag{position:absolute;left:0;top:0;background:#1b1a17;color:#fff;font:700 13px/1 "Be Vietnam Pro",sans-serif;padding:5px 7px;border-radius:4px;pointer-events:none;border:1.5px solid #fff}
+.no{position:absolute;inset:auto 16px 16px;margin:0;color:#1b1a17}
+.facts{margin:0;align-self:center}
+.facts div{border-top:2px solid #1b1a17;padding:9px 0 12px}
+.facts dt{font-size:14px}
+.facts dd{margin:0;font-weight:700;font-size:20px;line-height:1.25}
+.pull{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;border-top:2px solid #1b1a17;padding:10px 0 14px;font-weight:600}
+.pull input{flex:1 1 200px;accent-color:#1b1a17;height:44px;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;background:#1b1a17;color:#fff;border:2px solid #1b1a17;border-radius:6px;font:600 16px "Be Vietnam Pro",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#fff;color:#1b1a17}
+.btn:disabled{opacity:.35;cursor:default}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px;margin-top:20px}
+.three>div{border-top:3px solid var(--ink);padding-top:12px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:24px 0 0;padding:0;gap:26px}
+.flow li{position:relative;background:var(--bg);border:2px solid var(--ink);border-radius:8px;padding:14px}
+.flow li+li::before{content:"";position:absolute;right:100%;top:50%;width:28px;border-top:2px solid var(--ink)}
+.flow b{display:block;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:2px solid var(--ink)}
+.n{text-align:right;white-space:nowrap;padding-right:0}
+.after{margin-top:14px}
+.warn{background:var(--warnbg);border:2px solid var(--warn);border-radius:8px;padding:12px 16px;margin:14px 0}
+.warn b:first-child{color:var(--warn)}
+ol.do,ul.do{margin:0 0 12px;padding-left:1.4em;max-width:70ch}
+.do li{margin-bottom:7px}
+code{font-size:.92em;background:var(--pan);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.pan code{background:var(--bg)}
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin:20px 0 28px}
+.map .stage{height:auto;min-height:420px;background:var(--box);border-radius:10px;overflow:hidden}
+.ids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-content:start}
+.ids h3{font-size:16px}
+.ids button{display:flex;gap:9px;align-items:center;width:100%;min-height:54px;margin-bottom:8px;padding:5px 9px;text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:6px;font:500 14px/1.25 "Be Vietnam Pro",sans-serif;cursor:pointer}
+.ids button b{font-size:18px}
+.ids button:hover{border-color:var(--ink)}
+.ids button[aria-pressed=true]{background:#0b57d0;color:#fff;border-color:#0b57d0}
+.build{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:24px}
+.desk{position:sticky;top:62px;background:var(--box);border-radius:10px;color:#1b1a17;overflow:hidden}
+.desk .stage{height:min(66vh,600px)}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 10px;border-top:2px solid #1b1a17;background:#fff}
+.bar p{flex:1;margin:0;font-weight:600;font-size:15px;line-height:1.3;text-align:center}
+.bar .btn{padding:8px 13px}
+.grp{font-family:"Dela Gothic One","Be Vietnam Pro",sans-serif;font-weight:400;font-size:24px;margin:34px 0 8px}
+.grp:first-child{margin-top:0}
+.st{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 12px;padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:80px}
+.st>b{font:400 27px/1.15 "Dela Gothic One",sans-serif}
+.st.on{border-top-color:var(--new);box-shadow:0 -2px 0 var(--new)}
+.st.on>b{color:var(--new)}
+.st ul{margin:0 0 8px;padding-left:1.15em}
+.scr{font-weight:600;margin-bottom:4px}
+.ft{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:center;font-size:15px}
+.ft label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}
+.ft a{padding:10px 0}
+input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#0b57d0;margin:0}
+.prog{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-weight:600}
+.prog progress{flex:1 1 180px;height:14px;accent-color:#0b57d0}
+.link{background:none;border:0;color:var(--new);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:600;padding:13px 0;cursor:pointer;min-height:48px}
+footer{background:#1b1a17;color:#f4f1ea;padding:36px max(5vw,16px);font-size:15px}
+footer a{color:#ffc51f}
+@media(max-width:860px){
+.lid .in{grid-template-columns:minmax(0,1fr)}
+.lid .stage{height:44vh;min-height:300px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;order:9}
+.three,.two{grid-template-columns:minmax(0,1fr)}
+.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.flow li::before{display:none}
+.map{grid-template-columns:minmax(0,1fr)}
+.map .stage{min-height:360px}
+.build{gap:24px}
+}
+@media(max-width:640px){
+.lid .say{font-size:16px}
+.facts dd{font-size:17px}
+.build{grid-template-columns:minmax(0,1fr);gap:16px}
+.desk{top:47px;z-index:5;margin:0 -8px}
+.desk .stage{height:35vh;min-height:210px}
+.bar{padding:5px 8px}
+.bar p{font-size:14px}
+.st{scroll-margin-top:calc(max(35vh,210px) + 60px)}
+.ids{gap:8px}
+.ids button{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;font-size:13px;padding:6px}
+.stack thead{display:none}
+.stack tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}
+.stack td{display:block;border:0;padding:1px 0;text-align:left}
+.stack td:first-child{font-weight:700}
+}
+</style></head><body>
+
+<header class="lid" id="dau"><div class="in">
+<a class="home" href="/"><img src="/assets/logo-mark.webp" alt="">BK Robotics</a>
+<h1>XGO-Duck</h1>
+<p class="say">Con vịt robot hai chân tự lắp tại nhà. Mua bộ điện tử, in khung nhựa, lắp 15 servo rồi cho nó tập đi. Trang này dẫn bạn từ lúc đặt hàng đến bước chân đầu tiên.</p>
+<div class="stage"><div class="v" id="v1" role="img" aria-label="Mô hình 3D của XGO-Duck, kéo ngang để xoay"></div></div>
+<dl class="facts">
+<div><dt>Khớp chuyển động</dt><dd>15 servo Feetech HD1910M</dd></div>
+<div><dt>Bộ não</dt><dd>Arduino UNO Q</dd></div>
+<div><dt>Khung in 3D</dt><dd>Khoảng 18 giờ, 350 g nhựa</dd></div>
+<div><dt>Kit và UNO Q</dt><dd>Khoảng 455 USD</dd></div>
+</dl>
+<div class="pull"><label for="ex">Kéo để tách rời</label><input id="ex" type="range" min="0" max="100" value="0"><a class="btn" href="#lap">Vào phần lắp ráp</a></div>
+</div></header>
+
+<nav aria-label="Mục lục"><div class="in"><a href="#du-an">Dự án</a><a href="#chuan-bi">Mua đồ</a><a href="#in-3d">In 3D</a><a href="#phan-mem">Phần mềm</a><a href="#servo">Số servo</a><a href="#lap">Lắp ráp</a><a href="#can-chinh">Căn chỉnh</a><a href="#chay">Tập đi</a><a href="#loi">Sửa lỗi</a></div></nav>
+
+<main>
+<section class="band" id="du-an"><div class="in">
+<h2>Nhỏ xíu, nhưng biết tự đứng dậy</h2>
+<div class="two">
+<p>XGO-Duck do Luwu Dynamics phát triển từ Microduck của Pollen Robotics. Dáng đi của nó không được lập trình từng động tác. Một mạng nơ-ron tập đi trong mô phỏng, rồi được chép sang robot thật.</p>
+<p>Bạn không cần tự huấn luyện gì để nó chạy, vì phần mềm đã kèm sẵn các model. Khi đã quen tay, bạn có thể mở <a href="https://github.com/LuwuDynamics/xgoduck_rl">bộ code huấn luyện</a> và dạy động tác của riêng mình.</p>
+</div>
+<div class="three">
+<div><h3>Vận động</h3><p>Đi tới, lùi, đi ngang, xoay. Ngã thì tự dậy. Có thêm cúi gắp, lộn, ngồi rồi đứng, đá bóng, và trượt patin nếu in thêm bánh.</p></div>
+<div><h3>Nghe, nhìn, nói</h3><p>Camera 2 MP, micro, hai loa và đèn. Trò chuyện bằng giọng nói cần internet, tài khoản của hãng và câu gọi “Hey Ducky”.</p></div>
+<div><h3>Đo khoảng cách</h3><p>Cảm biến ToF chia 8 × 8 vùng phía trước. Bật chế độ tránh vật cản thì vịt giảm tốc và dừng. Nó không chống được rơi cầu thang.</p></div>
+</div>
+</div></section>
+
+<section class="band pan"><div class="in">
+<h2>Lệnh đi từ điện thoại tới bàn chân</h2>
+<ol class="flow">
+<li><b>Trình duyệt</b>Bạn đẩy cần điều khiển trên điện thoại hoặc máy tính cùng Wi-Fi.</li>
+<li><b>Linux trên UNO Q</b>Mạng nơ-ron tính góc cho 14 khớp, 50 lần mỗi giây.</li>
+<li><b>STM32 trên UNO Q</b>Đọc cảm biến thăng bằng và gửi lệnh servo, 100 lần mỗi giây.</li>
+<li><b>15 servo</b>Nhận lệnh trên cùng một đường tín hiệu và báo lại góc thật. Mỏ được điều khiển riêng.</li>
+</ol>
+</div></section>
+
+<section class="band" id="chuan-bi"><div class="in">
+<h2>Mua đồ</h2>
+<p>Chọn kit điện tử bản <b>Audio &amp; Video</b>. Kit không kèm chi tiết nhựa nào. Bản bán trên shop quốc tế cũng không kèm UNO Q, còn bản Taobao thì có.</p>
+<table class="stack"><thead><tr><th>Món</th><th>Ghi chú</th><th class="n">Giá tham khảo</th></tr></thead><tbody>
+<tr><td>Kit XGO-Duck Audio &amp; Video</td><td>Board mở rộng V1.1, 15 servo, 18 dây servo, pin, sạc, khoảng 300 vít, 22 vòng bi, camera, loa, đèn, ToF</td><td class="n">396 USD</td></tr>
+<tr><td>Arduino UNO Q 2 GB</td><td>Bản 4 GB cũng dùng được</td><td class="n">59 USD</td></tr>
+<tr><td>Servo HD1910M dự phòng</td><td>Một hoặc hai con, đỡ phải chờ hàng khi hỏng</td><td class="n">23–29 USD/con</td></tr>
+<tr><td>Nhựa in</td><td>PLA trắng 210 g, cam 87 g, đen 29 g; TPU 90A–95A 26 g</td><td class="n">tuỳ nơi mua</td></tr>
+<tr><td>Đồ lặt vặt</td><td>Băng keo cách điện, băng keo hai mặt, nhãn dán số, tua vít, cáp USB-C có truyền dữ liệu</td><td class="n">tuỳ nơi mua</td></tr>
+</tbody></table>
+<p class="after">Giá xem ngày 08/12/2026, chưa gồm vận chuyển và thuế. Shop quốc tế không nhận trả hàng sau khi đã gửi. <a href="https://shop.xgorobot.com/products/xgo-duck-biped-robot-electronics-kit-with-audio-video-arduino-uno-q-not-included">Xem kit trên shop của hãng</a></p>
+</div></section>
+
+<section class="band pan" id="in-3d"><div class="in">
+<h2>In khung và vỏ</h2>
+<div class="two"><div>
+<p>Tải <a href="https://github.com/LuwuDynamics/xgoduck_hardware/tree/master/3DManufacturingFormat">file xgoduckV5.3mf</a> rồi mở dạng <b>Project</b> trong Bambu Studio. In bàn 1, 2, 3, 4, 6, 7 và 9.</p>
+<ul class="do">
+<li>Dùng đầu phun <b>0,4 mm</b>, lớp 0,2 mm. Chọn đúng máy của bạn rồi cắt lớp lại.</li>
+<li>Giữ nguyên hướng đặt. Không bấm tự xếp hay tự xoay.</li>
+<li>Hai khớp <code>HIP_ROL_OUTPUT</code> ở bàn 2 cần chắc: đặt 4 walls và infill 13% Gyroid.</li>
+<li>In thử <code>HIP_YAW</code> và <code>THIGH_LEFT_SHELL</code>. Ướm servo và vòng bi thấy vừa rồi mới in hết.</li>
+<li>Gỡ sạch support, nhất là trong rãnh vỏ đầu và lỗ vòng bi.</li>
+</ul></div>
+<table><thead><tr><th>Bàn</th><th>Chi tiết</th><th>Nhựa</th><th class="n">Giờ in</th></tr></thead><tbody>
+<tr><td>1</td><td>Vỏ thân, vỏ đùi, cẳng chân</td><td>PLA trắng</td><td class="n">2:32</td></tr>
+<tr><td>2</td><td>Khung hông, tấm nối</td><td>PLA đen</td><td class="n">1:12</td></tr>
+<tr><td>3</td><td>Bàn chân, đáy đầu, hàm</td><td>PLA cam</td><td class="n">3:32</td></tr>
+<tr><td>4</td><td>Đế chân, đệm mỏ</td><td>TPU</td><td class="n">2:20</td></tr>
+<tr><td>6</td><td>Vỏ bảo vệ board V1.1</td><td>PLA trắng</td><td class="n">1:10</td></tr>
+<tr><td>7</td><td>Vỏ đầu, mặt, khay pin, thân</td><td>PLA trắng</td><td class="n">6:34</td></tr>
+<tr><td>9</td><td>Nắp camera, đèn, ToF</td><td>PLA đen</td><td class="n">0:27</td></tr>
+</tbody></table></div>
+<p class="after">Bỏ bàn 5 vì đó là vỏ cho board V1 cũ. Bàn 8 là bộ patin, in khi bạn muốn. Giờ in lấy từ lần cắt lớp thử với máy P1P.</p>
+</div></section>
+
+<section class="band" id="phan-mem"><div class="in">
+<h2>Cài phần mềm trước khi lắp</h2>
+<div class="warn"><b>Dán băng keo cách điện trước khi cắm hai board vào nhau.</b> Khi vịt ngã, chân hàn dưới board mở rộng có thể chạm vào UNO Q và làm hỏng board. Dán kín vùng hãng khoanh ở mặt dưới, chừa hàng chân cắm và lỗ vít. Board đời mới có thể đã dán sẵn, bạn chỉ cần kiểm tra. <a href="https://wiki.xgorobot.com/uploads/duck-assembly-notice-20261125/uno-q-insulation.png">Xem ảnh vị trí dán</a></div>
+<ol class="do">
+<li>Rút hết USB và pin. Cắm board mở rộng lên UNO Q cho thẳng hàng chân.</li>
+<li>Nối UNO Q với máy tính bằng cáp USB-C có truyền dữ liệu. Chờ khoảng 1 phút cho board khởi động.</li>
+<li>Mở <a href="https://tools.xgorobot.com/duck/index.html">trang cài đặt của hãng</a> bằng Chrome hoặc Edge, bấm kết nối UNO Q và chọn board. Đóng Arduino App Lab nếu đang mở.</li>
+<li>Đặt mật khẩu cho tài khoản <code>arduino</code> và ghi lại. Bắt đầu cài, giữ nguyên cáp cho đến khi trang báo ứng dụng đã chạy.</li>
+<li>Kiểm tra phiên bản từ <b>0.3.9</b> trở lên.</li>
+<li>Nhập Wi-Fi. Nên dùng mạng có tên không dấu: hãng báo tên Wi-Fi tiếng Trung chưa kết nối được, tên có dấu cũng có thể lỗi.</li>
+<li>Ghi lại địa chỉ IP của vịt. Trang điều khiển là <code>http://IP</code>, trang kỹ thuật là <code>http://IP:9527</code>.</li>
+</ol>
+</div></section>
+
+<section class="band pan" id="servo"><div class="in">
+<h2>Mỗi servo một số</h2>
+<p>Servo mới thường cùng mang số 1. Cắm <b>từng con một</b>, đổi số rồi dán nhãn ngay. Chạm vào số bên dưới để xem vị trí. Trái và phải tính theo con vịt.</p>
+<div class="map"><div class="stage"><div class="v" id="v2" role="img" aria-label="Bản đồ vị trí 15 servo"></div></div><div class="ids" id="ids"></div></div>
+<div class="two"><ol class="do">
+<li>Tắt nguồn, cắm một servo và pin, rồi bật công tắc.</li>
+<li>Mở <code>http://IP:9527/servo.html</code>, quét tất cả ID và chọn servo vừa hiện.</li>
+<li>Xoay servo về vị trí giữa, nhập số mới và bấm đổi ID.</li>
+<li>Quét lại, kiểm tra giá trị đọc về, rồi dán nhãn số lên servo.</li>
+<li>Tắt nguồn trước khi thay con tiếp theo.</li>
+</ol><div><h3>Giá trị đúng cho cả 15 con</h3><p>KP 5, KD 10. Bảo vệ điện áp và quá dòng đều bật, ngưỡng dòng 2 A.</p><p><b>Dây servo của kit là loại hai đầu ngược chiều.</b> Dùng nhầm loại dây khác thì tất cả servo đều mất kết nối.</p></div></div>
+</div></section>
+
+<section class="band" id="lap"><div class="in">
+<h2>Lắp ráp trong 31 bước</h2>
+<p>Làm khi đã tắt nguồn. Hình 3D tự đổi theo bước bạn đang đọc, chi tiết cần chú ý có màu xanh. Số bước trùng với sách của hãng, nên hãy mở ảnh chụp thật để so dây và chiều lắp.</p>
+<div class="prog"><span id="pt">Đã xong 0/31 bước</span><progress id="pg" max="31" value="0" aria-labelledby="pt"></progress><button class="link" id="rs" type="button">Xoá đánh dấu</button></div>
+<div class="build"><div class="desk"><div class="stage"><div class="v" id="v3" role="img" aria-label="Hình 3D của bước đang xem"></div></div><div class="bar"><button class="btn" id="pv" type="button">Trước</button><p id="cap" aria-live="polite"></p><button class="btn" id="nx" type="button">Sau</button></div></div><div id="steps"></div></div>
+</div></section>
+
+<section class="band pan" id="can-chinh"><div class="in">
+<h2>Căn chỉnh đúng thứ tự</h2>
+<p>Đỡ vịt trên bàn rồi mở <code>http://IP:9527/calibrate.html</code>. Cần thấy đủ 15/15 servo và cảm biến IMU trực tuyến. <a href="https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-guide-07">Mở ảnh tư thế mẫu của hãng</a> để so trong lúc làm.</p>
+<ol class="do">
+<li><b>Cả 15 servo.</b> Ngả cổ ra sau, ép đầu sát cổ và khép mỏ. Khép kín hai chân, rồi bẻ cả hai ra sau đến khi chạm thân. Gạt dây sang bên để không bị kẹp. Thả tay, bấm căn 15 servo.</li>
+<li><b>Riêng servo 30.</b> Đặt cổ song song với thân, bấm căn servo 30 và chờ báo đã lưu. Sau đó nhả lực toàn bộ.</li>
+<li><b>Cảm biến IMU.</b> Dựng board thẳng đứng, cổng pin hướng lên trên, cạnh dưới áp mặt bàn phẳng. Bấm một lần và giữ yên khoảng 2 giây. Nếu máy tự thử lại thì cứ giữ tiếp.</li>
+<li><b>Tư thế mặc định.</b> Đặt vịt lên mặt phẳng, vẫn giữ tay, bấm “Default pose”. So dáng đầu, cổ và chân với ảnh của hãng.</li>
+</ol>
+<p>Tư thế lệch thì giữ vịt, nhả lực và kiểm tra lại số servo. Đừng cho đi để “tự sửa”.</p>
+</div></section>
+
+<section class="band" id="chay"><div class="in">
+<h2>Những bước chân đầu tiên</h2>
+<div class="two"><div>
+<ol class="do">
+<li>Rút cáp USB-C nối máy tính. Đặt vịt ở chỗ phẳng, rộng, có lót thảm mỏng.</li>
+<li>Chỉ mở <b>một</b> trang điều khiển. Mở hai nơi cùng lúc, vịt sẽ đi giật cục.</li>
+<li>Bấm “Walk / get up”, rồi đẩy nhẹ cần trái để đi và cần phải để xoay.</li>
+<li>Tập đi, dừng và xoay cho ổn trước. Ngồi, đá bóng và lộn để sau cùng, trên mặt có đệm.</li>
+<li>Vài phút lại dừng và kiểm tra servo có nóng không.</li>
+</ol>
+<div class="warn"><b>Dừng và nhả lực là hai việc khác nhau.</b> “Zero motion” chỉ dừng bước, vịt vẫn đứng. “Torque off” làm vịt đổ xuống, nên phải đỡ trước khi bấm.</div></div>
+<div><h3>Kiểm tra các phần còn lại</h3><ul class="do">
+<li>Mở camera, chụp một tấm, rồi bật và tắt đèn.</li>
+<li>Phát âm thử ở loa, nghe thử micro.</li>
+<li>Đưa tay trước mặt vịt, ảnh ToF 8 × 8 phải đổi theo.</li>
+<li>Vào mục gắn tài khoản giọng nói, chọn vùng quốc tế, thêm thiết bị XGO-Duck và chọn trợ lý. Gọi “Hey Ducky”.</li></ul>
+<h3>Sạc pin</h3><p>Tắt công tắc <b>trước khi sạc</b> và để tắt suốt lúc sạc. Dùng đúng sạc 8,4 V của kit.</p></div></div>
+</div></section>
+
+<section class="band pan" id="loi"><div class="in">
+<h2>Khi vịt không nghe lời</h2>
+<details open><summary>Đi lảo đảo hoặc run</summary><p>Đỡ vịt, nhả lực rồi kiểm tra lần lượt: số servo đúng vị trí, vít tâm đĩa servo có lỏng, servo 30 và 31 có lắp ngược, KP 5 và KD 10. Sau đó căn chỉnh lại từ đầu.</p></details>
+<details><summary>Bấm tư thế mặc định mà không đứng nổi</summary><p>Thường do pin yếu. Sạc đầy rồi thử lại, vì nguồn sạc 2 A không đủ cho vịt đứng. Nếu vẫn không được, tắt nguồn, rút hết dây servo khỏi board và cắm lại từng nhánh để tìm nhánh lỗi. Tắt nguồn mỗi lần cắm rút.</p></details>
+<details><summary>Không thấy servo nào</summary><p>Kiểm tra pin, công tắc và loại dây servo hai đầu ngược chiều. Thử với một servo duy nhất.</p></details>
+<details><summary>Máy tính không nhận UNO Q</summary><p>Đổi sang cáp có truyền dữ liệu, chờ đủ 1 phút. Nếu đèn khởi động lặp mãi, tắt nguồn, tháo board mở rộng và thử riêng UNO Q.</p></details>
+<details><summary>IMU báo trực tuyến nhưng số liệu toàn 0</summary><p>Tắt hẳn nguồn pin và USB rồi bật lại. Khởi động lại ứng dụng thôi thì chưa chắc đủ. Đây là <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/issues/9">lỗi người dùng đã báo</a>.</p></details>
+<details><summary>Ngã ngửa rồi nằm im</summary><p>Ở bản 0.3.9, servo cổ 30 có thể bị sàn chặn nên máy tự nhả lực. Đỡ vịt dậy rồi bấm “Walk / get up” lại. <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/issues/11">Theo dõi lỗi này</a></p></details>
+<details><summary>Không thấy cảm biến ToF</summary><p>Tắt nguồn, kiểm tra dây Qwiic cắm vào UNO Q, rồi bật lại công tắc.</p></details>
+<p class="after"><a href="https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-troubleshooting">Danh sách lỗi đầy đủ của hãng</a> (tiếng Trung)</p>
+</div></section>
+</main>
+
+<footer><div class="in">
+<p>BK Robotics soạn trang này để chia sẻ miễn phí. Đây không phải trang chính thức của Luwu Dynamics, và BK Robotics không bán bộ kit này. Nội dung soạn lại từ tài liệu của hãng cho bản V5, board V1.1, phần mềm 0.3.9. Khi có khác biệt, hãy theo tài liệu của hãng.</p>
+<p>Mô hình robot: <a href="https://github.com/LuwuDynamics/xgoduck_rl">xgoduck_rl</a>, giấy phép <a href="/xgo-duck/LICENSE.txt">Apache 2.0</a>, đã tách chi tiết, giản lược và tô màu lại. Hình 3D không có vỏ bảo vệ board. Thiết kế gốc: <a href="https://github.com/pollen-robotics/microduck">Microduck</a> của Pollen Robotics.</p>
+<p><a href="/">Trang chủ BK Robotics</a></p>
+<a href="#dau">Về đầu trang</a>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/xgo-duck/duck.js"></script>
+<script src="/xgo-duck/app.js"></script>
+</body></html>
