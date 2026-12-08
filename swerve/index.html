@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bên trong cụm swerve của BK Robotics | Robocon 2027</title>
+<meta name="description" content="Cụm bánh swerve do sinh viên BK Robotics thiết kế cho Robocon 2027: hai motor đứng yên, vòng bi phay thẳng vào nhôm, bài toán bù vi sai và cách phần mềm xử lý.">
+<link rel="canonical" href="https://bkrobotics.com/swerve">
+<link rel="icon" href="/assets/logo-mark.webp"><meta name="theme-color" content="#cdd1d7">
+<meta property="og:type" content="article"><meta property="og:url" content="https://bkrobotics.com/swerve"><meta property="og:site_name" content="BK Robotics"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Bên trong cụm swerve của BK Robotics"><meta property="og:description" content="Hai motor đứng yên, vòng bi phay thẳng vào nhôm, và một bài toán mà phần mềm phải giải. Có hình tương tác.">
+<meta property="og:image" content="https://bkrobotics.com/swerve/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Bên trong cụm swerve của BK Robotics","inLanguage":"vi","datePublished":"2026-12-08","image":"https://bkrobotics.com/swerve/og.jpg","author":{"@type":"Organization","name":"BK Robotics","url":"https://bkrobotics.com/"},"mainEntityOfPage":"https://bkrobotics.com/swerve"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{--studio:#cdd1d7;--bg:#fff;--ink:#101a2b;--soft:#4a566a;--line:#d5dae2;--blue:#1547c4;--red:#c2182f;--pan:#eef1f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(46px,6.6vw,96px)}
+h2{font-size:clamp(34px,4vw,50px);margin-bottom:18px}
+p{margin:0 0 18px}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img,svg{display:block;max-width:100%;height:auto}
+.w{width:min(1180px,100% - 40px);margin:auto}
+.t{max-width:68ch;margin-inline:auto}
+header{background:var(--studio)}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:0 40px}
+.home{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:18px 0 0;color:var(--ink);font-weight:700;text-decoration:none;justify-self:start;grid-column:1}
+.home:hover{text-decoration:underline}.home img{height:36px;width:auto;background:#fff;border-radius:7px;padding:3px}
+.say{grid-column:1;align-self:center;padding:24px 0 48px}
+.say p{font-size:19px;line-height:1.65;margin:22px 0 0;max-width:34em}
+.say small{display:block;margin-top:22px;font-size:15px;color:#394559}
+.hero{grid-column:2;grid-row:1/3;width:100%}
+section{padding:clamp(44px,6vw,76px) 0 0}
+figure{margin:34px 0 0}
+figcaption{font-size:15px;line-height:1.55;color:var(--soft);margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.side{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px 56px;align-items:center}
+.side figure{margin:0}
+.demo{background:var(--pan);margin-top:clamp(36px,4vw,52px);padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.demo svg{width:100%;max-width:440px;margin:auto}
+.demo h3{font-size:21px;line-height:1.35;margin:0 0 10px}
+.demo p{font-size:16px;line-height:1.65}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.btns button{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 15px/1.3 inherit;font-family:inherit;border-radius:6px;cursor:pointer}
+.btns button:hover{background:#e2e8f3}
+.btns button[aria-pressed=true]{background:var(--ink);color:#fff}
+label{font-weight:600;font-size:16px}
+input[type=range]{display:block;width:100%;height:44px;accent-color:var(--blue);margin:0 0 8px}
+.out{font-size:18px;font-weight:600;min-height:3.3em;margin:0;font-variant-numeric:tabular-nums}
+.out b{color:var(--red)}.out.ok b{color:var(--blue)}
+.wheel{transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+@media(prefers-reduced-motion:reduce){.wheel{transition:none}}
+.eq{background:var(--pan);padding:18px 22px;margin:0 0 18px;font:500 17px/1.8 Consolas,ui-monospace,monospace;overflow-x:auto;white-space:nowrap}
+dl{margin:0;border-top:2px solid var(--ink)}
+dl div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:11px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft)}dd{margin:0;font-weight:600}
+footer{margin-top:clamp(56px,7vw,90px);background:#0b1526;color:#e9eef7;padding:clamp(40px,5vw,64px) 0}
+footer h2{margin-bottom:12px}footer a{color:#8fc8ff}footer p{max-width:60ch}footer p:last-child{margin:0}
+@media(max-width:820px){header .w,.side,.demo{grid-template-columns:minmax(0,1fr)}.hero{grid-column:1;grid-row:auto;max-width:520px;margin:auto}.say{padding:14px 0 8px}body{font-size:16px}}
+@media(max-width:520px){.two{gap:10px}dl div{grid-template-columns:1fr;gap:0}}
+</style></head><body>
+<header><div class="w">
+<a class="home" href="/"><img src="/assets/logo-mark.webp" alt="" width="36" height="36">BK Robotics</a>
+<div class="say"><h1>Bên trong cụm swerve của BK Robotics</h1>
+<p>Cụm bánh này cho robot đi ngang, đi chéo và xoay tại chỗ. Sinh viên của lab thiết kế nó cho hai robot R1 và R2 mùa Robocon 2027. Bài này giải thích từng phần: cơ khí, vòng bi tự làm, và bài toán mà phần mềm phải giải.</p>
+<small>Góc kỹ thuật, 08/12/2026</small></div>
+<img class="hero" src="/assets/swerve-module.webp" width="1080" height="1350" alt="Ảnh dựng 3D cụm swerve: mạch điều khiển trên cùng, hai motor đen, khung và vành răng nhôm xanh, bánh xe đỏ" fetchpriority="high">
+</div></header>
+<main>
+<section class="w"><div class="t"><h2>Vì sao chọn swerve</h2>
+<p>Xe hơi muốn sang làn phải vừa tiến vừa đánh lái. Trên sân Robocon, mỗi lần quay đầu như vậy là mất thời gian. Robot swerve thì khác: từng bánh tự xoay sang hướng cần đi, còn thân robot giữ nguyên.</p>
+<p>Bánh mecanum và omni cũng đi ngang được, nhờ các con lăn nhỏ quanh vành. Đổi lại, một phần lực của motor bị các con lăn làm mất và bánh bám sàn kém hơn. Swerve dùng bánh cao su bình thường nên gần như toàn bộ lực kéo đi đúng hướng. Cái giá là mỗi bánh cần hai motor, nhiều chi tiết hơn và phần mềm khó hơn.</p></div>
+<div class="demo"><svg viewBox="-160 -160 320 320" role="img" aria-label="Robot nhìn từ trên xuống, bốn bánh xoay theo kiểu di chuyển đang chọn"><rect x="-100" y="-100" width="200" height="200" rx="14" fill="#fff" stroke="#101a2b" stroke-width="3"/><path d="M-12-62 0-80 12-62" fill="none" stroke="#101a2b" stroke-width="4"/><text y="-42" text-anchor="middle" font-size="13" fill="#4a566a">đầu robot</text><g id="ws"></g></svg>
+<div><h3>Chọn kiểu đi, xem bốn bánh xoay</h3><div class="btns" id="mv"></div><p id="mvt" aria-live="polite" style="min-height:5em;margin:0"></p></div></div>
+</section>
+
+<section class="w side"><div><h2>Hai motor, hai đường truyền lực</h2>
+<p><strong>Motor lớn 5065</strong> làm bánh lăn. Trục của nó nằm đúng trên trục xoay của cụm. Lực đi qua một cặp bánh răng 20:20 sang trục phụ, rồi qua cặp bánh răng côn 1:2 xuống bánh xe.</p>
+<p><strong>Motor nhỏ 4250</strong> đổi hướng bánh. Nó kéo vành răng lớn, và cả phần dưới gồm càng, bánh răng côn và bánh xe xoay theo.</p>
+<p>Cả hai motor đều bắt chặt vào khung. Phần xoay không có motor, không có encoder, không có sợi dây nào. Vì vậy bánh xoay bao nhiêu vòng cũng được, và phần phải xoay nhẹ hơn nên đổi hướng nhanh.</p></div>
+<figure><img src="/assets/swerve-gears.webp" width="900" height="1125" loading="lazy" alt="Các bánh răng nhôm màu xanh trên bàn, phía sau là tấm gá motor khoét rỗng"><figcaption>Bánh răng và tấm gá motor sau khi phay CNC và anode.</figcaption></figure></section>
+
+<section class="w"><div class="t"><h2>Vòng bi lớn nằm ngay trong tấm nhôm</h2>
+<p>Phần xoay phải đỡ sức nặng của robot mà vẫn quay nhẹ. Vòng bi phổ thông ở cỡ 90 mm thường dày, nặng và cần thêm chi tiết để kẹp giữ.</p>
+<p>Cụm này làm khác: phay rãnh bi thẳng vào mép tấm khung và mép đĩa xoay, rồi xếp từng viên bi vào giữa. Tấm khung dày 6 mm, đĩa xoay dày 5 mm, và hai tấm này cũng chính là vòng ngoài và vòng trong của vòng bi.</p>
+<p>Điểm khó là dung sai. Rãnh rộng quá thì đĩa lắc, chặt quá thì bi kẹt. Lớp anode cũng có chiều dày nên phải tính vào kích thước ngay từ lúc phay.</p></div>
+<figure class="two"><img src="/assets/swerve-bearing.webp" width="900" height="1125" loading="lazy" alt="Tấm khung nhôm xanh ôm đĩa xoay, giữa hai chi tiết là hàng bi"><img src="/swerve/bearing-red.webp" width="900" height="1125" loading="lazy" alt="Cụm tấm khung và đĩa xoay màu đỏ cầm trên tay, thấy rõ hàng bi"></figure>
+<figcaption>Hàng chấm đen giữa tấm khung và đĩa xoay là các viên bi.</figcaption></section>
+
+<section class="w"><div class="t"><h2>Đổi hướng thì bánh tự lăn</h2>
+<p>Đặt motor lớn đứng yên trên trục xoay có một hệ quả. Khi càng xoay, bánh răng của trục phụ phải lăn quanh bánh răng trên trục motor lớn. Nó quay, trục phụ quay, và bánh xe cũng lăn theo dù không ai ra lệnh.</p>
+<p>Nhóm đã thử trên cụm thật: khoá cứng motor lớn rồi cho motor nhỏ xoay càng, bánh xe tự quay. Bánh răng hành tinh trong hộp số cũng hoạt động theo đúng nguyên lý này.</p></div>
+<div class="demo"><svg viewBox="-160 -160 320 320" role="img" aria-label="Hai bánh răng nhìn từ trên xuống: bánh răng motor ở tâm, bánh răng trục phụ chạy vòng quanh khi càng xoay"><circle r="148" fill="#fff" stroke="#101a2b" stroke-width="3"/><g id="car"><rect x="-125" y="-56" width="250" height="112" rx="10" fill="#d5dae2"/></g><g id="sun"></g><g id="aux"></g></svg>
+<div><h3>Kéo để xoay càng</h3><div class="btns"><button type="button" id="b0" aria-pressed="true">Không bù</button><button type="button" id="b1" aria-pressed="false">Có bù</button></div>
+<label for="ang">Góc xoay của càng: <span id="av"></span></label><input type="range" id="ang" min="0" max="360" value="90"><p class="out" id="out" aria-live="polite"></p><p style="font-size:15px;color:var(--soft);margin:10px 0 0">Xanh: bánh răng motor lớn. Đỏ: bánh răng trục phụ. Xám: bánh xe.</p></div></div>
+<div class="t" style="margin-top:40px"><p>Cách xử lý là cho motor lớn quay cùng chiều, cùng góc với càng. Khi đó hai bánh răng không lăn lên nhau nữa và bánh xe đứng yên. Bộ điều khiển cộng phần bù này vào lệnh tốc độ của motor lớn:</p>
+<div class="eq">tốc độ motor lớn = 2 × tốc độ bánh + tốc độ xoay càng</div>
+<p>Số 2 là tỉ số của cặp bánh răng côn, còn dấu cộng hay trừ tuỳ chiều lắp. Thiếu phần bù, mỗi lần đổi hướng 90° bánh lăn lệch khoảng 4 cm, robot trượt và tính sai vị trí của chính nó.</p></div></section>
+
+<section class="w"><div class="t"><h2>Hai hiệu ứng nhỏ hơn cũng phải tính</h2>
+<p><strong>Khe hở bánh răng.</strong> Giữa hai răng ăn khớp luôn có một khe nhỏ. Khi motor nhỏ đổi chiều, nó quay hết khe đó rồi càng mới bắt đầu xoay. Encoder nằm ở phía motor nên không thấy được khoảng này. Phần mềm nhớ răng đang tì về phía nào, cộng thêm nửa khe hở khi đổi chiều, và tạm ngừng bù vi sai trong lúc càng chưa thật sự xoay.</p>
+<p><strong>Mô-men phản.</strong> Khi motor lớn tăng tốc, nó đẩy càng xoay với mô-men đúng bằng mô-men của nó. Motor nhỏ phải giữ lại. Bộ điều khiển đọc dòng điện của motor lớn và báo trước cho motor nhỏ cần giữ bao nhiêu, thay vì chờ càng lệch rồi mới sửa.</p></div></section>
+
+<section class="w side"><div><h2>Điện và phần mềm trên mỗi cụm</h2>
+<p>Mỗi cụm mang theo driver của mình: một mạch ODrive v3.6 điều khiển cả hai motor. Encoder tuyệt đối AS5047P gắn ở đuôi từng motor. Phía trên là mạch phụ trợ do lab tự thiết kế.</p>
+<p>Máy tính trên robot chạy ROS 2 và nói chuyện với cả bốn cụm qua một đường CAN 1 Mbit/s. Nếu mất lệnh trong một phần tư giây, driver tự ngắt motor.</p>
+<p>Khi bật máy, mỗi càng tìm một cảm biến mốc để biết đâu là hướng thẳng. Firmware gốc coi cảm biến này là công tắc hành trình và báo lỗi mỗi khi càng xoay qua nó lần nữa. Nhóm đã viết bản vá để cảm biến chỉ có tác dụng lúc tìm mốc.</p></div>
+<figure><img src="/assets/swerve-wheel.webp" width="900" height="1125" loading="lazy" alt="Mâm bánh xe nhôm đỏ sáu nan cầm trên tay"><figcaption>Mâm bánh phay từ nhôm, khoét còn sáu nan cho nhẹ.</figcaption></figure></section>
+
+<section class="w"><div class="t"><h2>Thông số</h2><dl>
+<div><dt>Khối lượng một cụm</dt><dd>1,6 kg (đã cân, gồm cả driver)</dd></div>
+<div><dt>Đường kính bánh</dt><dd>100 mm</dd></div>
+<div><dt>Góc lái</dt><dd>Xoay không giới hạn</dd></div>
+<div><dt>Motor</dt><dd>5065 dẫn động, 4250 lái</dd></div>
+<div><dt>Driver và encoder</dt><dd>ODrive v3.6, hai AS5047P</dd></div>
+<div><dt>Vật liệu</dt><dd>Nhôm phay CNC, anode xanh và đỏ</dd></div>
+<div><dt>Số lượng</dt><dd>8 cụm, bốn cho mỗi robot</dd></div></dl></div></section>
+
+<section class="w"><div class="t"><h2>Đang ở bước nào</h2>
+<p>Các chi tiết trong ảnh đã gia công và anode xong. Phần mềm điều khiển đã viết và qua kiểm thử trên máy tính. Việc tiếp theo là lắp đủ tám cụm, đo khe hở và đường kính thật của từng bánh, rồi cho robot chạy trên sân để xem phần bù đúng tới đâu. Nhóm sẽ đăng số đo khi có.</p></div></section>
+</main>
+<footer><div class="w"><h2>Xem cụm swerve tại Demo Day</h2>
+<p>14:00 thứ Bảy 26/12/2026 tại lab, 335 ĐT743B, Đông Tác, Dĩ An, TP.HCM.</p>
+<p><a href="/#robocon">Lộ trình Robocon 2027 và cách đồng hành</a> · <a href="https://www.facebook.com/BKRobotics.vn">Fanpage BK Robotics</a></p></div></footer>
+<script>
+const $=i=>document.getElementById(i),P=[[-1,-1],[1,-1],[-1,1],[1,1]];
+// vx sang phải, vy lên trên, w ngược chiều kim đồng hồ; toạ độ SVG có y hướng xuống
+const M=[['Tiến',0,1,0,'Bốn bánh cùng hướng về trước, giống xe bình thường.'],['Đi ngang',1,0,0,'Bốn bánh cùng xoay 90°. Thân robot không quay, cả robot trượt ngang như cua.'],['Đi chéo',.71,.71,0,'Bốn bánh cùng chỉ một hướng, hướng nào cũng được.'],['Xoay tại chỗ',0,0,.7,'Mỗi bánh nằm theo vòng tròn quanh tâm robot, nên robot xoay mà không dịch chuyển.'],['Vừa tiến vừa xoay',0,.75,.3,'Mỗi bánh có hướng và tốc độ riêng. Mũi tên dài hơn là bánh chạy nhanh hơn.']];
+$('ws').innerHTML=P.map(([x,y])=>`<g transform="translate(${x*82} ${y*82})"><circle r="30" fill="#1547c4"/><g class="wheel"><rect x="-8" y="-23" width="16" height="46" rx="4" fill="#101a2b"/><path class="ar" fill="none" stroke="#c2182f" stroke-width="5"/></g></g>`).join('');
+const G=[...document.querySelectorAll('.wheel')],last=[0,0,0,0];
+function go(k){const[,vx,vy,w,t]=M[k];G.forEach((g,i)=>{const[x,y]=P[i],ux=vx+w*y,uy=-vy-w*x,s=Math.hypot(ux,uy);let a=Math.atan2(ux,-uy)*180/Math.PI;a=last[i]+((a-last[i]+540)%360+360)%360-180;last[i]=a;g.style.transform=`rotate(${a}deg)`;const e=-26-s*38;g.querySelector('.ar').setAttribute('d',`M0-20V${e}M-8 ${e+9} 0 ${e} 8 ${e+9}`)});$('mvt').textContent=t;[...$('mv').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k))}
+M.forEach((m,k)=>{const b=document.createElement('button');b.type='button';b.textContent=m[0];b.onclick=()=>go(k);$('mv').append(b)});go(1);
+function gear(n,m,c){const r=n*m/2,q=[];for(let i=0;i<n;i++)for(const[f,R]of[[-.3,r-1.2*m],[-.13,r+m],[.13,r+m],[.3,r-1.2*m]]){const a=(i+f)*2*Math.PI/n;q.push((R*Math.sin(a)).toFixed(2)+' '+(-R*Math.cos(a)).toFixed(2))}return`<path d="M${q.join('L')}Z" fill="${c}"/><circle r="7" fill="#fff"/><path d="M0-13V${-r+8}" stroke="#fff" stroke-width="5"/>`}
+const N=20,m=3.6;$('sun').innerHTML=gear(N,m,'#1547c4');$('aux').innerHTML=gear(N,m,'#c2182f');
+let comp=0;function draw(){const a=+$('ang').value,s=comp?a:0,turn=comp?0:a/720;$('av').textContent=a+'°';$('car').setAttribute('transform',`rotate(${a})`);$('sun').setAttribute('transform',`rotate(${s})`);
+// trục phụ: góc tuyệt đối = 2*càng - motor (20:20), lệch nửa răng để ăn khớp
+$('aux').setAttribute('transform',`rotate(${a}) translate(0 ${-N*m}) rotate(${a-s+180/N})`);
+$('out').className='out'+(comp?' ok':'');$('out').innerHTML=comp?`Motor lớn quay theo ${a}°. Bánh xe <b>đứng yên</b>.`:`Motor lớn đứng yên. Bánh xe tự lăn <b>${turn.toFixed(2).replace('.',',')} vòng, khoảng ${Math.round(turn*314.16)} mm</b>.`;$('b0').setAttribute('aria-pressed',!comp);$('b1').setAttribute('aria-pressed',!!comp)}
+$('ang').oninput=draw;$('b0').onclick=()=>{comp=0;draw()};$('b1').onclick=()=>{comp=1;draw()};draw();
+</script></body></html>
