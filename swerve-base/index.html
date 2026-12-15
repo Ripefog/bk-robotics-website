@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đế swerve bốn bánh chuyển giao cho ĐH SPKT Hưng Yên | BK Robotics</title>
+<meta name="description" content="BK Robotics phát triển và chuyển giao đế robot swerve bốn bánh cho Trường ĐH Sư phạm Kỹ thuật Hưng Yên: cơ khí, điện, phần mềm ROS 2 và hướng dẫn sử dụng.">
+<link rel="canonical" href="https://bkrobotics.com/swerve-base">
+<link rel="icon" href="/assets/logo-mark.webp"><meta name="theme-color" content="#dfe5e0">
+<meta property="og:type" content="article"><meta property="og:url" content="https://bkrobotics.com/swerve-base"><meta property="og:site_name" content="BK Robotics"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đế swerve bốn bánh chuyển giao cho ĐH SPKT Hưng Yên"><meta property="og:description" content="BK Robotics phát triển và chuyển giao đế robot swerve bốn bánh cho Trường ĐH Sư phạm Kỹ thuật Hưng Yên: cơ khí, điện, phần mềm ROS 2 và hướng dẫn sử dụng.">
+<meta property="og:image" content="https://bkrobotics.com/swerve-base/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Đế swerve bốn bánh chuyển giao cho ĐH SPKT Hưng Yên","inLanguage":"vi","datePublished":"2026-12-15","image":"https://bkrobotics.com/swerve-base/og.jpg","author":{"@type":"Organization","name":"BK Robotics","url":"https://bkrobotics.com/"},"mainEntityOfPage":"https://bkrobotics.com/swerve-base"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{--studio:#dfe5e0;--bg:#fff;--ink:#101a2b;--soft:#4a566a;--line:#d5dae2;--blue:#1547c4;--red:#c2182f;--pan:#eef1f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(46px,6.6vw,96px)}
+h2{font-size:clamp(34px,4vw,50px);margin-bottom:18px}
+p{margin:0 0 18px}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img,svg{display:block;max-width:100%;height:auto}
+.w{width:min(1180px,100% - 40px);margin:auto}
+.t{max-width:68ch;margin-inline:auto}
+header{background:var(--studio)}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:0 40px}
+.home{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:18px 0 0;color:var(--ink);font-weight:700;text-decoration:none;justify-self:start;grid-column:1}
+.home:hover{text-decoration:underline}.home img{height:36px;width:auto;background:#fff;border-radius:7px;padding:3px}
+.say{grid-column:1;align-self:center;padding:24px 0 48px}
+.say p{font-size:19px;line-height:1.65;margin:22px 0 0;max-width:34em}
+.say small{display:block;margin-top:22px;font-size:15px;color:#394559}
+.hero{grid-column:2;grid-row:1/3;width:100%}
+section{padding:clamp(44px,6vw,76px) 0 0}
+figure{margin:34px 0 0}
+figcaption{font-size:15px;line-height:1.55;color:var(--soft);margin-top:10px}
+.side{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px 56px;align-items:center}
+.side figure{margin:0}
+.demo{background:var(--pan);margin-top:clamp(36px,4vw,52px);padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.demo svg{width:100%;max-width:440px;margin:auto}
+.demo h3{font-size:21px;line-height:1.35;margin:0 0 10px}
+.demo p{font-size:16px;line-height:1.65}
+label{font-weight:600;font-size:16px}
+input[type=range]{display:block;width:100%;height:44px;accent-color:var(--blue);margin:0 0 8px}
+.out{font-size:18px;font-weight:600;min-height:3.3em;margin:0;font-variant-numeric:tabular-nums}
+.out b{color:var(--red)}.out.ok b{color:var(--blue)}
+dl{margin:0;border-top:2px solid var(--ink)}
+dl div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:11px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft)}dd{margin:0;font-weight:600}
+ol{margin:0 0 18px;padding-left:1.4em}li{margin-bottom:10px;padding-left:4px}
+.dim{max-width:900px;margin-inline:auto}.src{font-size:15px;color:var(--soft)}
+footer{margin-top:clamp(56px,7vw,90px);background:#0b1526;color:#e9eef7;padding:clamp(40px,5vw,64px) 0}
+footer h2{margin-bottom:12px}footer a{color:#8fc8ff}footer p{max-width:60ch}footer p:last-child{margin:0}
+@media(max-width:820px){header .w,.side,.demo{grid-template-columns:minmax(0,1fr)}.hero{grid-column:1;grid-row:auto;max-width:520px;margin:auto}.say{padding:14px 0 8px}body{font-size:16px}}
+@media(max-width:520px){dl div{grid-template-columns:1fr;gap:0}}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.btns button{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 15px/1.3 inherit;font-family:inherit;border-radius:6px;cursor:pointer}
+.btns button:hover{background:#e2e8f3}
+.btns button[aria-pressed=true]{background:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ul{margin:0 0 18px;padding-left:1.3em}
+h1{font-size:clamp(40px,5.1vw,76px)}
+header .w{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}.hero{align-self:center;border-radius:6px;margin:36px 0}
+video{display:block;width:100%;height:auto;background:#101a2b}
+.med{max-width:860px;margin:34px auto 0}.med figure{margin:0}.med video,.med img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.side figure video{max-width:440px;margin:auto}
+.tb{overflow-x:auto;margin-bottom:18px}table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}th{font-size:14px;font-weight:600;color:var(--soft)}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}tbody tr.on{background:var(--ink);color:#fff}
+@media(max-width:820px){header .w{grid-template-columns:minmax(0,1fr)}.hero{max-width:none;margin:10px 0 24px}}
+@media(max-width:520px){.med{gap:12px}th,td{padding:8px 5px;font-size:14px}}
+</style></head><body>
+<header><div class="w">
+<a class="home" href="/"><img src="/assets/logo-mark.webp" alt="" width="36" height="36">BK Robotics</a>
+<div class="say"><h1>Đế swerve bốn bánh cho ĐH Sư phạm Kỹ thuật Hưng Yên</h1>
+<p>BK Robotics đã phát triển và chuyển giao cho Trường Đại học Sư phạm Kỹ thuật Hưng Yên một đế robot đi được mọi hướng. Bộ chuyển giao gồm robot, tài liệu cơ khí và điện, phần mềm ROS 2 và phần hướng dẫn sử dụng.</p>
+<small>Dự án chuyển giao, 15/12/2026</small></div>
+<img class="hero" src="/swerve-base/base.webp" width="1400" height="1086" alt="Đế robot sơn xanh lá đang lắp tại lab: bốn cụm swerve ở bốn góc, hộp điều khiển đen ở giữa có nút dừng khẩn cấp" fetchpriority="high">
+</div></header>
+<main>
+<section class="w side"><div><h2>Đi mọi hướng, không cần quay đầu</h2>
+<p>Đế dài và rộng 954 mm, cao 264 mm. Bốn góc là bốn cụm swerve, mỗi cụm có một motor làm bánh lăn và một motor xoay hướng bánh. Vì từng bánh tự chọn hướng, robot có thể tiến, đi ngang, đi chéo hoặc xoay tại chỗ.</p>
+<p>Đế chỉ lo việc di chuyển. Người dùng có thể gắn thêm tay máy, cơ cấu hay cảm biến lên trên mà không phải làm lại phần này.</p>
+<p>Video quay lúc chạy thử, robot nhận lệnh từ máy tính đặt ngay trên lưng.</p></div>
+<figure><video src="/swerve-base/run.mp4" poster="/swerve-base/run.webp" width="576" height="720" controls muted loop playsinline preload="none" aria-label="Đế robot xoay và di chuyển trên sàn xưởng, nhìn từ trên xuống"></video><figcaption>Chạy thử trên sàn xưởng, tháng 01/2026. Video không có tiếng.</figcaption></figure></section>
+
+<section class="w"><div class="t"><h2>Bốn cụm bánh giống nhau</h2>
+<p>Motor lớn 5065 truyền lực qua bánh răng trụ rồi bánh răng côn xuống bánh xe. Motor nhỏ 4250 kéo vành răng lớn để xoay cả càng bánh. Hai motor đều nằm yên trên khung nên dây không bị xoắn, dù bánh xoay bao nhiêu vòng.</p>
+<p>Mỗi cụm mang theo driver ODrive và hai encoder của riêng nó. Đầu dây được hàn sẵn giắc, nên khi một cụm hỏng thì tháo ra và thay cụm khác, không phải đi lại dây cho cả robot.</p></div>
+<div class="two med"><figure><video src="/swerve-base/gears.mp4" poster="/swerve-base/gears.webp" width="576" height="720" controls muted loop playsinline preload="none" aria-label="Cận cảnh càng bánh xoay bên trong vành răng"></video><figcaption>Motor nhỏ xoay càng, bánh răng xanh lăn quanh trục motor lớn.</figcaption></figure>
+<figure><img src="/swerve-base/bevel.webp" width="720" height="720" loading="lazy" alt="Cặp bánh răng côn nằm giữa càng đen và vành bánh xe đỏ"><figcaption>Cặp bánh răng côn đưa lực xuống bánh xe.</figcaption></figure></div>
+<div class="t" style="margin-top:34px"><p>Nguyên lý của cụm bánh, gồm cả việc phần mềm phải bù khi càng xoay, có trong bài <a href="/swerve">Bên trong cụm swerve của BK Robotics</a>. Cụm mới cho Robocon 2027 giữ cách bố trí này và chuyển sang bánh răng nhôm cùng encoder tuyệt đối.</p></div></section>
+
+<section class="w"><div class="t"><h2>Viết quỹ đạo bằng một bảng tính</h2>
+<p>Robot nhận lệnh từ tay cầm chơi game hoặc chạy theo một tệp CSV. Mỗi dòng trong tệp là một đoạn đường: đi bao lâu, theo hướng nào, nhanh bao nhiêu, và thân robot xoay bao nhiêu độ. Sinh viên mới học có thể cho robot chạy mà chưa cần viết dòng code nào.</p>
+<p>Bốn dòng dưới đây là tệp mẫu trong bộ chuyển giao.</p></div>
+<div class="demo"><svg viewBox="-320 -325 400 400" role="img" aria-label="Robot nhìn từ trên xuống, chạy theo bốn dòng lệnh của tệp mẫu"><rect x="-320" y="-325" width="400" height="400" fill="#fff"/><path id="gr" stroke="#e3e7ee" stroke-width="1.5"/><path id="tr" fill="none" stroke="#1547c4" stroke-width="4" stroke-linejoin="round"/><g id="bot"><rect x="-47.7" y="-47.7" width="95.4" height="95.4" rx="9" fill="#1f7a34"/><rect x="-25" y="-25" width="50" height="50" rx="3" fill="#101a2b"/><path d="M-10-31 0-42 10-31" fill="none" stroke="#fff" stroke-width="4"/><g id="wh"></g></g></svg>
+<div><h3>Bấm để chạy tệp mẫu</h3>
+<div class="tb"><table><thead><tr><th>Thời gian</th><th>Hướng đi</th><th>Tốc độ</th><th>Xoay thân</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="btns"><button type="button" id="play">Chạy</button></div>
+<p class="out" id="out" aria-live="polite"></p>
+<p style="font-size:15px;color:var(--soft);margin:10px 0 0">Hình minh hoạ, chạy nhanh gấp đôi. Mỗi ô lưới rộng 50 cm. Hướng đi tính theo đầu robot, góc dương là sang trái.</p></div></div></section>
+
+<section class="w side"><div><h2>Hai đường CAN, ba nút bấm</h2>
+<p>Máy tính nhỏ trên robot chạy ROS 2 Humble. Đường CAN thứ nhất nối với bốn cụm bánh, đường thứ hai dành riêng cho cảm biến góc và vị trí. Tách ra như vậy thì lệnh motor có dày đến đâu, dữ liệu cảm biến vẫn về đều.</p>
+<p>Nguồn là pin 26 V tháo rời được, có mạch tự ngắt khi pin yếu. Trên mặt hộp có ba nút: khởi động, dừng phần mềm, và nút dừng khẩn cấp cắt điện toàn bộ phần động lực.</p></div>
+<figure><img src="/swerve-base/system.webp" width="1200" height="1169" loading="lazy" alt="Sơ đồ điện: nguồn chia tới bốn cụm swerve, máy tính và cảm biến; đường CAN0 nối bốn cụm, CAN1 nối cảm biến"><figcaption>Sơ đồ trong tài liệu chuyển giao. Đỏ là nguồn, xanh là CAN0, vàng là CAN1.</figcaption></figure></section>
+
+<section class="w"><div class="t"><h2>Robot tự biết khi nào không được chạy</h2>
+<p>Trong phần mềm có một lớp giám sát đứng giữa lệnh điều khiển và motor. Robot chỉ được di chuyển khi đi hết các bước sau:</p>
+<ol><li><strong>Chờ cảm biến.</strong> Encoder và cảm biến góc phải báo ổn định.</li>
+<li><strong>Tìm mốc.</strong> Bốn bánh cùng xoay để tìm điểm gốc, rồi quay về hướng thẳng.</li>
+<li><strong>Sẵn sàng.</strong> Không còn lỗi nào, robot chờ lệnh cho phép.</li>
+<li><strong>Chạy.</strong> Lúc này lệnh di chuyển mới xuống tới motor.</li></ol>
+<p>Nếu gặp lỗi nhẹ, robot tự xoá lỗi và chạy tiếp. Lỗi nặng, hoặc lỗi nhẹ lặp lại quá nhiều lần, thì robot giảm tốc về không rồi ngắt motor. Nếu motor mất nguồn, robot bắt buộc tìm mốc lại, vì encoder không còn biết bánh đang chỉ hướng nào.</p></div></section>
+
+<section class="w"><div class="t"><h2>Trường nhận được những gì</h2>
+<ul><li><strong>Cơ khí:</strong> bản vẽ tổng thể, video mô phỏng trình tự lắp và video cận cảnh cụm bánh.</li>
+<li><strong>Điện:</strong> sơ đồ đấu nối, tệp cấu hình cho từng cụm, quy trình khởi động và cách xử lý khi tìm mốc lỗi.</li>
+<li><strong>Công cụ:</strong> phần mềm trên Windows do BK Robotics viết để chỉnh và theo dõi driver ODrive bằng giao diện.</li>
+<li><strong>ROS 2:</strong> gói mẫu để viết bộ điều khiển riêng, chương trình tay cầm, chương trình chạy theo tệp CSV và tài liệu lớp giao tiếp phần cứng.</li>
+<li><strong>Hướng dẫn:</strong> buổi học trực tuyến ngày 31/01/2026, từ cài đặt ODrive tới chạy bộ điều khiển trên ROS 2.</li></ul>
+<p>Nhờ gói mẫu, sinh viên của trường có thể thay bộ điều khiển bằng thuật toán của mình mà vẫn giữ lớp giám sát an toàn bên dưới.</p></div></section>
+
+<section class="w"><div class="t"><h2>Thông số</h2><dl>
+<div><dt>Kích thước</dt><dd>954 × 954 × 264 mm</dd></div>
+<div><dt>Khoảng sáng gầm</dt><dd>63 mm</dd></div>
+<div><dt>Bánh</dt><dd>4 cụm swerve, góc lái không giới hạn</dd></div>
+<div><dt>Motor mỗi cụm</dt><dd>5065 140KV dẫn động, 4250 560KV lái</dd></div>
+<div><dt>Driver</dt><dd>ODrive, firmware 0.5.6, một mạch mỗi cụm</dd></div>
+<div><dt>Giao tiếp</dt><dd>Hai đường CAN, đường motor 500 kbit/s</dd></div>
+<div><dt>Nguồn</dt><dd>Pin 26 V tháo rời, có mạch bảo vệ</dd></div>
+<div><dt>Phần mềm</dt><dd>Ubuntu 22.04, ROS 2 Humble, ros2_control</dd></div></dl></div></section>
+</main>
+<footer><div class="w"><h2>Trường bạn cần một đế robot?</h2>
+<p>BK Robotics nhận trao đổi với các trường và đội robot về đế swerve, phần mềm và đào tạo đi kèm. Liên hệ Nguyễn Minh Thành, <a href="mailto:thanhnguyen@bkrobotics.com">thanhnguyen@bkrobotics.com</a>, <a href="tel:+84973040871">0973 040 871</a>.</p>
+<p><a href="/swerve">Bên trong cụm swerve</a> · <a href="/#projects">Các dự án khác của lab</a> · <a href="https://www.facebook.com/BKRobotics.vn">Fanpage BK Robotics</a></p></div></footer>
+<script>
+const $=i=>document.getElementById(i),R=Math.PI/180;
+// [giây, hướng đi (độ), tốc độ (m/s), góc xoay thân (độ)]: swerve_script.csv trong bộ chuyển giao
+const C=[[5,0,.5,0],[5,90,.3,0],[5,0,0,180],[5,-45,.2,-90]],W=[[38,38],[38,-38],[-38,38],[-38,-38]],n=v=>String(v).replace('.',',').replace('-','−');
+const T=['Đi thẳng 2,5 m. Bốn bánh cùng hướng về trước.','Đi ngang sang trái 1,5 m. Thân robot không xoay.','Xoay tại chỗ nửa vòng. Bốn bánh nằm theo vòng tròn quanh tâm.','Vừa đi chéo vừa xoay. Hướng của từng bánh thay đổi liên tục.'];
+$('rows').innerHTML=C.map(c=>`<tr><td>${c[0]} s</td><td>${n(c[1])}°</td><td>${n(c[2])} m/s</td><td>${n(c[3])}°</td></tr>`).join('');
+let g='';for(let i=-300;i<=50;i+=50)g+=`M${i}-325V75M-320 ${i}H80`;$('gr').setAttribute('d',g);
+$('wh').innerHTML=W.map(([a,b])=>`<g transform="translate(${-b} ${-a})"><rect x="-4" y="-11" width="8" height="22" rx="2" fill="#e5313f" stroke="#fff"/></g>`).join('');
+const wr=[...$('wh').querySelectorAll('rect')],D=.02,H=[[0,0,0,0]];let x=0,y=0,h=0;
+// x về trước, y sang trái (cm), h ngược chiều kim đồng hồ
+C.forEach((c,k)=>{for(let i=0;i<c[0]/D;i++){const w=c[3]*R/c[0],d=h+c[1]*R;x+=Math.cos(d)*c[2]*100*D;y+=Math.sin(d)*c[2]*100*D;h+=w*D;H.push([x,y,h,k])}});
+let cur=[0,0,0,0],run=0,t0=0;
+function pose(i,snap){const[px,py,ph,k]=H[i],c=C[k],w=c[3]*R/c[0],vx=Math.cos(c[1]*R)*c[2]*100,vy=Math.sin(c[1]*R)*c[2]*100;
+$('bot').setAttribute('transform',`translate(${-py} ${-px}) rotate(${-ph/R})`);
+W.forEach(([a,b],j)=>{const g=Math.atan2(vy+w*a,vx-w*b)/R;let e=((g-cur[j]+90)%180+180)%180-90;cur[j]+=snap?e:e*.2;wr[j].setAttribute('transform',`rotate(${-cur[j]})`)});
+let p='M0 0';for(let m=0;m<=i;m+=10)p+=`L${-H[m][1].toFixed(1)} ${-H[m][0].toFixed(1)}`;$('tr').setAttribute('d',p);return k}
+function mark(k){[...$('rows').children].forEach((r,i)=>r.classList.toggle('on',i===k))}
+function end(){run=0;$('play').textContent='Chạy lại'}
+function tick(t){if(!run)return;if(!t0)t0=t;const i=Math.min(H.length-1,Math.floor((t-t0)/1000*2/D)),k=pose(i);if(k!==tick.k){tick.k=k;mark(k);$('out').textContent=T[k]}if(i>=H.length-1)return end();requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(run){end();return}run=1;t0=0;tick.k=-1;cur=[0,0,0,0];$('play').textContent='Dừng';requestAnimationFrame(tick)};
+pose(0,1);$('out').textContent='Robot đang ở điểm xuất phát.';
+</script></body></html>
